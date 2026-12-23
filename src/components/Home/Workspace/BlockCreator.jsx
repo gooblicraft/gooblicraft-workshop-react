@@ -1,15 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import BasicBlock from './Block_options/BasicBlock';
-import RotateAbleBlock from './Block_options/RotateAbleBlock';
-import VerticalBlock1x2 from './Block_options/VerticalBlock1x2';
-import HorizontalBlock1x2 from './Block_options/HorizontalBlock1x2';
-import PushableBlock from './Block_options/PushableBlock';
-import VerticalBlock2x2 from './Block_options/VerticalBlock2x2';
-import HorizontalBlock2x2 from './Block_options/HorizontalBlock2x2';
-import HorizontableBlock from './Block_options/HorizontableBlock';
-import SlabBlock from './Block_options/SlabBlock';
+import BlockForm from './BlockForm';
+import { BLOCK_TYPES } from './blocks';
 
-const BlockCreator = ({ availableTextures = [] }) => {
+const BlockCreator = () => {
   const [activeOption, setActiveOption] = useState('basic');
   const [createdBlocks, setCreatedBlocks] = useState([]);
   const [hasUnsavedProgress, setHasUnsavedProgress] = useState(false);
@@ -124,18 +117,7 @@ const BlockCreator = ({ availableTextures = [] }) => {
     }
   };
 
-  const getActiveBlockLabel = () => {
-    if (activeOption === 'basic') return 'Basic Block';
-    if (activeOption === 'rotatable') return 'Rotatable Block';
-    if (activeOption === 'pushable') return 'Pushable Block';
-    if (activeOption === 'vertical1x2') return '1x2 Vertical Block';
-    if (activeOption === 'vertical2x2') return '2x2 Vertical Block';
-    if (activeOption === 'horizontal1x2') return '1x2 Horizontal Block';
-    if (activeOption === 'horizontal2x2') return '2x2 Horizontal Block';
-    if (activeOption === 'slab') return 'Slab Block';
-    if (activeOption === 'horizontable') return 'Horizontable Block';
-    return 'Block Creator';
-  };
+  const activeType = BLOCK_TYPES.find((type) => type.id === activeOption);
 
   return (
     <div className="workspace-page" style={{ 
@@ -180,7 +162,7 @@ const BlockCreator = ({ availableTextures = [] }) => {
           </button>
 
           <span style={{ color: '#c9d1d9', fontWeight: 'bold', textTransform: 'uppercase', fontSize: '0.7rem' }}>
-            {getActiveBlockLabel()}
+            {activeType.label}
           </span>
 
           <button
@@ -233,8 +215,10 @@ const BlockCreator = ({ availableTextures = [] }) => {
             Block Types
           </p>
 
+          {BLOCK_TYPES.map((type) => (
           <button
-            onClick={() => handleTabSwitch('basic')}
+            key={type.id}
+            onClick={() => handleTabSwitch(type.id)}
             style={{
               width: '100%',
               padding: '6px 10px',
@@ -243,232 +227,25 @@ const BlockCreator = ({ availableTextures = [] }) => {
               fontWeight: 'bold',
               borderRadius: '8px',
               cursor: 'pointer',
-              border: activeOption === 'basic' ? '1px solid #7ee787' : '1px solid #444c56',
-              backgroundColor: activeOption === 'basic' ? 'rgba(126, 231, 135, 0.08)' : 'rgba(255, 255, 255, 0.05)',
-              color: activeOption === 'basic' ? '#7ee787' : '#c9d1d9',
+              border: activeOption === type.id ? '1px solid #7ee787' : '1px solid #444c56',
+              backgroundColor: activeOption === type.id ? 'rgba(126, 231, 135, 0.08)' : 'rgba(255, 255, 255, 0.05)',
+              color: activeOption === type.id ? '#7ee787' : '#c9d1d9',
               transition: 'all 0.2s ease'
             }}
           >
-            Basic Block
+            {type.label}
           </button>
-
-          <button
-            onClick={() => handleTabSwitch('slab')}
-            style={{
-              width: '100%',
-              padding: '6px 10px',
-              textAlign: 'left',
-              fontSize: '0.75rem',
-              fontWeight: 'bold',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              border: activeOption === 'slab' ? '1px solid #7ee787' : '1px solid #444c56',
-              backgroundColor: activeOption === 'slab' ? 'rgba(126, 231, 135, 0.08)' : 'rgba(255, 255, 255, 0.05)',
-              color: activeOption === 'slab' ? '#7ee787' : '#c9d1d9',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            Slab Block
-          </button>
-
-          <button
-            onClick={() => handleTabSwitch('rotatable')}
-            style={{
-              width: '100%',
-              padding: '6px 10px',
-              textAlign: 'left',
-              fontSize: '0.75rem',
-              fontWeight: 'bold',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              border: activeOption === 'rotatable' ? '1px solid #7ee787' : '1px solid #444c56',
-              backgroundColor: activeOption === 'rotatable' ? 'rgba(126, 231, 135, 0.08)' : 'rgba(255, 255, 255, 0.05)',
-              color: activeOption === 'rotatable' ? '#7ee787' : '#c9d1d9',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            Rotatable Block
-          </button>
-
-          <button
-            onClick={() => handleTabSwitch('pushable')}
-            style={{
-              width: '100%',
-              padding: '6px 10px',
-              textAlign: 'left',
-              fontSize: '0.75rem',
-              fontWeight: 'bold',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              border: activeOption === 'pushable' ? '1px solid #7ee787' : '1px solid #444c56',
-              backgroundColor: activeOption === 'pushable' ? 'rgba(126, 231, 135, 0.08)' : 'rgba(255, 255, 255, 0.05)',
-              color: activeOption === 'pushable' ? '#7ee787' : '#c9d1d9',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            Pushable Block
-          </button>
-
-          <button
-            onClick={() => handleTabSwitch('vertical1x2')}
-            style={{
-              width: '100%',
-              padding: '6px 10px',
-              textAlign: 'left',
-              fontSize: '0.75rem',
-              fontWeight: 'bold',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              border: activeOption === 'vertical1x2' ? '1px solid #7ee787' : '1px solid #444c56',
-              backgroundColor: activeOption === 'vertical1x2' ? 'rgba(126, 231, 135, 0.08)' : 'rgba(255, 255, 255, 0.05)',
-              color: activeOption === 'vertical1x2' ? '#7ee787' : '#c9d1d9',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            1x2 Vertical Block
-          </button>
-
-          <button
-            onClick={() => handleTabSwitch('vertical2x2')}
-            style={{
-              width: '100%',
-              padding: '6px 10px',
-              textAlign: 'left',
-              fontSize: '0.75rem',
-              fontWeight: 'bold',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              border: activeOption === 'vertical2x2' ? '1px solid #7ee787' : '1px solid #444c56',
-              backgroundColor: activeOption === 'vertical2x2' ? 'rgba(126, 231, 135, 0.08)' : 'rgba(255, 255, 255, 0.05)',
-              color: activeOption === 'vertical2x2' ? '#7ee787' : '#c9d1d9',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            2x2 Vertical Block
-          </button>
-
-          <button
-            onClick={() => handleTabSwitch('horizontable')}
-            style={{
-              width: '100%',
-              padding: '6px 10px',
-              textAlign: 'left',
-              fontSize: '0.75rem',
-              fontWeight: 'bold',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              border: activeOption === 'horizontable' ? '1px solid #7ee787' : '1px solid #444c56',
-              backgroundColor: activeOption === 'horizontable' ? 'rgba(126, 231, 135, 0.08)' : 'rgba(255, 255, 255, 0.05)',
-              color: activeOption === 'horizontable' ? '#7ee787' : '#c9d1d9',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            Horizontable Block
-          </button>
-          <button
-            onClick={() => handleTabSwitch('horizontal1x2')}
-            style={{
-              width: '100%',
-              padding: '6px 10px',
-              textAlign: 'left',
-              fontSize: '0.75rem',
-              fontWeight: 'bold',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              border: activeOption === 'horizontal1x2' ? '1px solid #7ee787' : '1px solid #444c56',
-              backgroundColor: activeOption === 'horizontal1x2' ? 'rgba(126, 231, 135, 0.08)' : 'rgba(255, 255, 255, 0.05)',
-              color: activeOption === 'horizontal1x2' ? '#7ee787' : '#c9d1d9',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            1x2 Horizontal Block
-          </button>
-
-          <button
-            onClick={() => handleTabSwitch('horizontal2x2')}
-            style={{
-              width: '100%',
-              padding: '6px 10px',
-              textAlign: 'left',
-              fontSize: '0.75rem',
-              fontWeight: 'bold',
-              borderRadius: '8px',
-              cursor: 'pointer',
-              border: activeOption === 'horizontal2x2' ? '1px solid #7ee787' : '1px solid #444c56',
-              backgroundColor: activeOption === 'horizontal2x2' ? 'rgba(126, 231, 135, 0.08)' : 'rgba(255, 255, 255, 0.05)',
-              color: activeOption === 'horizontal2x2' ? '#7ee787' : '#c9d1d9',
-              transition: 'all 0.2s ease'
-            }}
-          >
-            2x2 Horizontal Block
-          </button>
+          ))}
         </div>
 
         {/* MIDDLE CONTENT AREA */}
         <div style={{ flex: 1, overflowY: 'auto', backgroundColor: '#0d1117', width: '100%', boxSizing: 'border-box' }}>
-          {activeOption === 'basic' && (
-            <BasicBlock 
-              availableTextures={availableTextures} 
-              onAddBlock={(data) => handleAddBlockToQueue(data, 'Basic')}
-              onFormChange={() => setHasUnsavedProgress(true)}
-            />
-          )}
-          {activeOption === 'slab' && (
-            <SlabBlock 
-              availableTextures={availableTextures} 
-              onAddBlock={(data) => handleAddBlockToQueue(data, 'Slab')}
-              onFormChange={() => setHasUnsavedProgress(true)}
-            />
-          )}
-          {activeOption === 'rotatable' && (
-            <RotateAbleBlock 
-              availableTextures={availableTextures} 
-              onAddBlock={(data) => handleAddBlockToQueue(data, 'Rotatable')} 
-              onFormChange={() => setHasUnsavedProgress(true)}
-            />
-          )}
-          {activeOption === 'pushable' && (
-            <PushableBlock 
-              availableTextures={availableTextures} 
-              onAddBlock={(data) => handleAddBlockToQueue(data, 'Pushable')} 
-              onFormChange={() => setHasUnsavedProgress(true)}
-            />
-          )}
-          {activeOption === 'vertical1x2' && (
-            <VerticalBlock1x2 
-              availableTextures={availableTextures} 
-              onAddBlock={(data) => handleAddBlockToQueue(data, '1x2 Vertical')} 
-              onFormChange={() => setHasUnsavedProgress(true)}
-            />
-          )}
-          {activeOption === 'vertical2x2' && (
-            <VerticalBlock2x2 
-              availableTextures={availableTextures} 
-              onAddBlock={(data) => handleAddBlockToQueue(data, '2x2 Vertical')} 
-              onFormChange={() => setHasUnsavedProgress(true)}
-            />
-          )}
-          {activeOption === 'horizontable' && (
-            <HorizontableBlock
-              availableTextures={availableTextures} 
-              onAddBlock={(data) => handleAddBlockToQueue(data, 'Horizontable')} 
-              onFormChange={() => setHasUnsavedProgress(true)}
-            />
-          )}
-          {activeOption === 'horizontal1x2' && (
-            <HorizontalBlock1x2 
-              availableTextures={availableTextures} 
-              onAddBlock={(data) => handleAddBlockToQueue(data, '1x2 Horizontal')} 
-              onFormChange={() => setHasUnsavedProgress(true)}
-            />
-          )}
-          {activeOption === 'horizontal2x2' && (
-            <HorizontalBlock2x2 
-              availableTextures={availableTextures} 
-              onAddBlock={(data) => handleAddBlockToQueue(data, '2x2 Horizontal')} 
-              onFormChange={() => setHasUnsavedProgress(true)}
-            />
-          )}
+          <BlockForm
+            key={activeType.id} // resets the form when you switch types
+            type={activeType}
+            onAddBlock={(data) => handleAddBlockToQueue(data, activeType.queueType)}
+            onFormChange={() => setHasUnsavedProgress(true)}
+          />
         </div>
 
         {/* RIGHT SIDEBAR: QUEUE & SAVE ALL */}

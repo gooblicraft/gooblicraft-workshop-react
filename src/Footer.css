@@ -1,0 +1,19 @@
+.footer, .footer * { background-color: transparent; letter-spacing: 0; }
+.footer { width: 100%; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; padding: 14px 6.6% 10px; background-color: #313233; }
+.footer_brand { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.footer_brand img { width: 118px; height: 118px; object-fit: cover; }
+.footer_brand span { font-family: 'Minecraft-Ten', sans-serif; font-size: 18px; }
+.footer_text h2, .footer_text p, .footer_text small { font-family: Inter, system-ui, sans-serif; color: #fff; }
+.footer_text h2 { font-size: 24px; font-weight: 600; margin-bottom: 14px; }
+.footer_text p { max-width: 580px; margin: 0 auto 26px; font-size: 16px; line-height: 1.5; }
+.footer_links, .footer_links > div { display: flex; align-items: center; gap: 16px; }
+.footer_links { flex-direction: column; }
+.footer a { display: flex; font-size: 30px; color: #fff; }
+.footer a svg { fill: currentColor; }
+.footer .discord { font-size: 82px; color: #8c9eff; }
+@media (max-width: 800px) { .footer { grid-template-columns: 1fr; justify-items: center; padding: 28px 16px; } }
+
+/* Hover: icons and logo lift and grow without changing colour. */
+.footer a, .footer_brand img { transition: translate .2s, scale .2s, filter .2s; }
+.footer a:hover, .footer a:focus-visible { translate: 0 -5px; scale: 1.18; filter: drop-shadow(0 4px 6px rgba(255,255,255,.35)); }
+.footer_brand img:hover { scale: 1.07; filter: brightness(1.15); }

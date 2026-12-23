@@ -1,87 +1,19 @@
-import React, { useState } from 'react';
-import ModelPickerModal from '../ModelPickerModal';
-import TexturePickerModal from '../TexturePickerModal';
-import { useTextures } from '../../../../hooks/TextureContext';
+import { useState } from 'react';
+import ModelPickerModal from './ModelPickerModal';
+import TexturePickerModal from './TexturePickerModal';
+import ManifestModal from './ManifestModal';
+import { formatBlockJson } from './blocks/shared';
+import { useTextures } from '../../../hooks/TextureContext';
 
-const ManifestModal = ({ getFormattedJsonString, copyToClipboard, setShowPreview }) => {
-  return (
-    <div style={{
-      position: 'fixed',
-      top: 0,
-      left: 0,
-      width: '100vw',
-      height: '100vh',
-      backgroundColor: 'rgba(2, 6, 16, 0.72)',
-      backdropFilter: 'blur(12px)',
-      display: 'flex',
-      alignItems: 'center',
-      justifyContent: 'center',
-      zIndex: 1000,
-      padding: '20px'
-    }}>
-      <div style={{
-        background: 'rgba(255, 255, 255, 0.08)',
-        border: '1px solid rgba(255, 255, 255, 0.16)',
-        borderRadius: '24px',
-        width: '100%',
-        maxWidth: '860px',
-        maxHeight: '85vh',
-        display: 'flex',
-        flexDirection: 'column',
-        boxShadow: '0 24px 60px rgba(0, 0, 0, 0.35)',
-        overflow: 'hidden',
-        color: '#eaf2ff',
-        backdropFilter: 'blur(14px)',
-        WebkitBackdropFilter: 'blur(14px)'
-      }}>
-        <div style={{ padding: '18px 22px', borderBottom: '1px solid rgba(127, 176, 255, 0.16)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', backgroundColor: 'rgba(255, 255, 255, 0.04)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', textAlign: 'left' }}>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '4px', textAlign: 'left' }}>
-              <p style={{ margin: 0, color: '#7fb0ff', fontSize: '0.72rem', letterSpacing: '0.22em', textTransform: 'uppercase' }}>Workspace</p>
-              <h3 style={{ margin: 0, fontSize: '1rem', textTransform: 'uppercase', color: '#f5f9ff', textAlign: 'left' }}>Live block.json Preview</h3>
-            </div>
-            <span style={{ fontSize: '0.65rem', backgroundColor: 'rgba(47, 120, 255, 0.16)', color: '#b8d1ff', padding: '4px 8px', borderRadius: '999px', fontWeight: 'bold', letterSpacing: '0.08em', textTransform: 'uppercase' }}>JSON</span>
-          </div>
-          <button 
-            onClick={() => setShowPreview(false)}
-            style={{ background: 'rgba(255, 255, 255, 0.08)', border: '1px solid rgba(255, 255, 255, 0.16)', color: '#eaf2ff', fontSize: '1rem', cursor: 'pointer', fontWeight: 'bold', width: '36px', height: '36px', borderRadius: '12px' }}
-          >
-            ✕
-          </button>
-        </div>
-
-        <div style={{ padding: '22px', overflowY: 'auto', flex: 1, backgroundColor: 'rgba(255, 255, 255, 0.03)', textAlign: 'left' }}>
-          <pre style={{ margin: 0, whiteSpace: 'pre-wrap', fontSize: '0.8rem', fontFamily: 'monospace', color: '#7fffb9', textAlign: 'left', backgroundColor: 'transparent' }}>
-            {getFormattedJsonString()}
-          </pre>
-        </div>
-
-        <div style={{ padding: '14px 22px', borderTop: '1px solid rgba(127, 176, 255, 0.16)', display: 'flex', justifyContent: 'flex-end', gap: '12px', backgroundColor: 'rgba(255, 255, 255, 0.04)' }}>
-          <button 
-            onClick={copyToClipboard}
-            style={{ padding: '10px 14px', fontSize: '0.82rem', background: 'rgba(255, 255, 255, 0.12)', border: '1px solid rgba(255, 255, 255, 0.18)', borderRadius: '14px', cursor: 'pointer', color: '#eaf2ff', fontWeight: 'bold' }}
-          >
-            Copy JSON
-          </button>
-          <button 
-            onClick={() => setShowPreview(false)}
-            style={{ padding: '10px 14px', fontSize: '0.82rem', background: 'linear-gradient(135deg, #2f78ff 0%, #1a4ed8 100%)', border: 'none', borderRadius: '14px', cursor: 'pointer', color: '#ffffff', fontWeight: 'bold', boxShadow: '0 14px 30px rgba(26, 78, 216, 0.32)' }}
-          >
-            Close
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
-
-const PushableBlock = ({ onAddBlock, onFormChange }) => {
+const BlockForm = ({ type, onAddBlock, onFormChange }) => {
+  const has = (field) => type.fields.includes(field);
   const { textures: availableTextures } = useTextures();
 
   const [blockData, setBlockData] = useState({
     blockId: '',
     blockName: '',
-    blockGroupMenu: 'items',
+    blockGroupMenu: type.category,
+    blockGroup: type.defaults.blockGroup === 'slab' ? 'slab' : '',
     blockDisplayName: '',
     blockGeometry: '',
     blockTexture: '',
@@ -120,8 +52,9 @@ const PushableBlock = ({ onAddBlock, onFormChange }) => {
   };
 
   const handleUpdateMaterialInstance = (index, field, value) => {
-    const updated = [...blockData.materialInstances];
-    updated[index][field] = value;
+    const updated = blockData.materialInstances.map((inst, i) =>
+      i === index ? { ...inst, [field]: value } : inst
+    );
     handleUpdate('materialInstances', updated);
   };
 
@@ -130,215 +63,15 @@ const PushableBlock = ({ onAddBlock, onFormChange }) => {
     handleUpdate('materialInstances', updated);
   };
 
-  const parseBoxData = (str, defaultBox) => {
-    const dataToParse = str.trim() ? str : defaultBox;
-    try {
-      return JSON.parse(dataToParse);
-    } catch (e) {
-      return "Invalid JSON";
-    }
-  };
-
-  const generateBlockJson = () => {
-    const id = blockData.blockId || 'my_addon';
-    const name = blockData.blockName || 'retail_grocery_block';
-    const displayName = blockData.blockDisplayName || 'Custom Retail Grocery Block';
-    const geo = blockData.blockGeometry || 'custom_block_geo';
-    const tex = blockData.blockTexture || 'custom_block_texture';
-    
-    const defaultSelectionBox = '{\n  "origin": [-8, 0, -8],\n  "size": [16, 16, 16]\n}';
-    const variant0SelectionBox = '{\n  "origin": [-3, 0, -2],\n  "size": [5, 6.25, 4]\n}';
-    const variant123SelectionBox = '{\n  "origin": [-6, 0, 7],\n  "size": [12, 14, 1]\n}';
-
-    const materialInstancesObj = {};
-
-    blockData.materialInstances.forEach((inst) => {
-      const matName = inst.materialName.trim() || 'material_name';
-      materialInstancesObj[matName] = {
-        "texture": inst.texture || 'texture_name',
-        "render_method": inst.renderMethod || 'opaque'
-      };
-    });
-
-    materialInstancesObj["*"] = {
-      "texture": tex,
-      "render_method": blockData.blockRender
-    };
-
-    return {
-      "format_version": "1.21.70",
-      "minecraft:block": {
-        "description": {
-          "identifier": `${id}:${name}`,
-          "menu_category": {
-            "category": blockData.blockGroupMenu
-          },
-          "traits": {
-            "minecraft:placement_direction": {
-              "enabled_states": [
-                "minecraft:cardinal_direction"
-              ]
-            }
-          },
-          "states": {
-            "goobli:variant": [0, 1, 2, 3]
-          }
-        },
-        "components": {
-          "minecraft:display_name": displayName,
-          "minecraft:geometry": {
-            "identifier": `geometry.${geo}`,
-            "bone_visibility": {
-              "main": true,
-              "in_one": false,
-              "in_two": false
-            }
-          },
-          "minecraft:material_instances": materialInstancesObj,
-          "minecraft:item_visual": {
-            "geometry": `geometry.${geo}_item`,
-            "material_instances": materialInstancesObj
-          },
-          "minecraft:collision_box": false,
-          "minecraft:selection_box": parseBoxData(blockData.selectionBox, defaultSelectionBox),
-          "minecraft:light_dampening": 0,
-          "minecraft:light_emission": 0,
-          "minecraft:custom_components": [
-            "goobli:retailGrocery"
-          ]
-        },
-        "permutations": [
-          {
-            "condition": "q.block_state('goobli:variant') == 0",
-            "components": {
-              "minecraft:geometry": {
-                "identifier": `geometry.${geo}`,
-                "bone_visibility": {
-                  "main": true,
-                  "in_one": false,
-                  "in_two": false
-                }
-              },
-              "minecraft:selection_box": parseBoxData(blockData.selectionBox, variant0SelectionBox)
-            }
-          },
-          {
-            "condition": "q.block_state('goobli:variant') == 1",
-            "components": {
-              "minecraft:geometry": {
-                "identifier": `geometry.${geo}`,
-                "bone_visibility": {
-                  "main": false,
-                  "in_one": true,
-                  "in_two": false
-                }
-              },
-              "minecraft:selection_box": parseBoxData(blockData.selectionBox, variant123SelectionBox)
-            }
-          },
-          {
-            "condition": "q.block_state('goobli:variant') == 2",
-            "components": {
-              "minecraft:geometry": {
-                "identifier": `geometry.${geo}`,
-                "bone_visibility": {
-                  "main": false,
-                  "in_one": true,
-                  "in_two": true
-                }
-              },
-              "minecraft:selection_box": parseBoxData(blockData.selectionBox, variant123SelectionBox)
-            }
-          },
-          {
-            "condition": "q.block_state('goobli:variant') == 3",
-            "components": {
-              "minecraft:geometry": {
-                "identifier": `geometry.${geo}`,
-                "bone_visibility": {
-                  "main": false,
-                  "in_one": false,
-                  "in_two": true
-                }
-              },
-              "minecraft:selection_box": parseBoxData(blockData.selectionBox, variant123SelectionBox)
-            }
-          },
-          {
-            "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
-            "components": {
-              "minecraft:transformation": {
-                "rotation": [0, 180, 0]
-              }
-            }
-          },
-          {
-            "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
-            "components": {
-              "minecraft:transformation": {
-                "rotation": [0, 0, 0]
-              }
-            }
-          },
-          {
-            "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
-            "components": {
-              "minecraft:transformation": {
-                "rotation": [0, 90, 0]
-              }
-            }
-          },
-          {
-            "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
-            "components": {
-              "minecraft:transformation": {
-                "rotation": [0, -90, 0]
-              }
-            }
-          }
-        ]
-      }
-    };
-  };
-
-  const getFormattedJsonString = () => {
-    const jsonObj = generateBlockJson();
-
-    const selectionObj = jsonObj["minecraft:block"].components["minecraft:selection_box"];
-    jsonObj["minecraft:block"].components["minecraft:selection_box"] = "@@SELECTION_BOX@@";
-
-    const permutations = jsonObj["minecraft:block"].permutations;
-    const permSelectionBoxes = [];
-
-    permutations.forEach((perm, i) => {
-      if (perm.components && perm.components["minecraft:selection_box"]) {
-        permSelectionBoxes.push({ index: i, box: perm.components["minecraft:selection_box"] });
-        perm.components["minecraft:selection_box"] = `@@PERM_BOX_${i}@@`;
-      }
-    });
-
-    let rawStr = JSON.stringify(jsonObj, null, 2);
-
-    const singleLineSelection = typeof selectionObj === 'object' ? JSON.stringify(selectionObj) : selectionObj;
-    rawStr = rawStr.replace('"@@SELECTION_BOX@@"', singleLineSelection);
-
-    permSelectionBoxes.forEach((item) => {
-      const lineBox = typeof item.box === 'object' ? JSON.stringify(item.box) : item.box;
-      rawStr = rawStr.replace(`"@@PERM_BOX_${item.index}@@"`, lineBox);
-    });
-
-    rawStr = rawStr.replace(/\[\s*([\d\.-]+),\s*([\d\.-]+),\s*([\d\.-]+)\s*\]/g, "[$1, $2, $3]");
-
-    return rawStr;
-  };
+  const getFormattedJsonString = () => formatBlockJson(type, blockData);
 
   const copyToClipboard = () => {
     navigator.clipboard.writeText(getFormattedJsonString());
-    alert("Retail Variant Block JSON copied to clipboard!");
+    alert("Block JSON copied to clipboard!");
   };
 
   const handleAddToQueue = () => {
-    if (!blockData.blockName) {
+    if (!blockData.blockName || blockData.blockName.trim() === '') {
       alert("Please enter an Identifier Name for the block before adding to queue.");
       return;
     }
@@ -346,7 +79,8 @@ const PushableBlock = ({ onAddBlock, onFormChange }) => {
     if (onAddBlock) {
       onAddBlock({
         ...blockData,
-        fileName: `${blockData.blockName}.json`,
+        blockName: blockData.blockName.trim(),
+        fileName: `${blockData.blockName.trim()}.json`,
         jsonContent: getFormattedJsonString()
       });
     }
@@ -370,14 +104,14 @@ const PushableBlock = ({ onAddBlock, onFormChange }) => {
   });
 
   return (
-    <div className="workspace-page">
+    <div className="workspace-page" >
       <div className="workspace-shell">
         
         {/* HERO SECTION */}
-        <div className="workspace-hero" style={{ textAlign: 'center', paddingBottom: '5px', paddingTop: '0px' }}>
+        <div className="workspace-hero" style={{ textAlign: 'center', paddingBottom: '5px', paddingTop: '0px'}}>
           <div>
             <p className="workspace-eyebrow" style={{ letterSpacing: '2px' }}>WORKSPACE</p>
-            <h2 className="workspace-title">Retail Variant Block Generator</h2>
+            <h2 className="workspace-title">{type.title}</h2>
           </div>
         </div>
 
@@ -415,29 +149,39 @@ const PushableBlock = ({ onAddBlock, onFormChange }) => {
                         const formattedValue = e.target.value.replace(/\s+/g, '_'); 
                         handleUpdate('blockName', formattedValue);
                     }} 
-                    placeholder="retail_grocery_block" 
+                    placeholder={type.defaults.blockName} 
                   />               
                 </label>
 
                 <label className="workspace-label" style={labelStyle}>
                   <span style={{ marginBottom: '8px' }}>Display Name:</span>
-                  <input type='text' className="workspace-input" style={{ width: '100%' }} value={blockData.blockDisplayName} onChange={(e) => handleUpdate('blockDisplayName', e.target.value)} placeholder="Custom Retail Block" />
+                  <input type='text' className="workspace-input" style={{ width: '100%' }} value={blockData.blockDisplayName} onChange={(e) => handleUpdate('blockDisplayName', e.target.value)} placeholder="Custom Block" />
                 </label>
               </div>
 
-              {/* ROW 2 */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '20px', marginBottom: '24px' }}>
-                <label className="workspace-label" style={labelStyle}>
+              {/* ROW 2: Category Menu, Category Group, Block Model */}
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '24px' }}>
+                {has('category') && (
+<label className="workspace-label" style={labelStyle}>
                   <span style={{ marginBottom: '8px' }}>Category Menu:</span>
                   <select className="workspace-input" style={{ width: '100%' }} value={blockData.blockGroupMenu} onChange={(e) => handleUpdate('blockGroupMenu', e.target.value)}>
-                    <option value="items">Items</option>
                     <option value="construction">Construction</option>
                     <option value="equipment">Equipment</option>
+                    <option value="items">Items</option>
                     <option value="nature">Nature</option>
                   </select>
                 </label>
+)}
 
-                <label className="workspace-label" style={{ ...labelStyle, gridColumn: 'span 2' }}>
+                {has('group') && (
+<label className="workspace-label" style={labelStyle}>
+                  <span style={{ marginBottom: '8px' }}>Category Group:</span>
+                  <input type='text' className="workspace-input" style={{ width: '100%' }} value={blockData.blockGroup} onChange={(e) => handleUpdate('blockGroup', e.target.value)} placeholder="custom_block_group" />
+                </label>
+)}
+
+                {has('model') && (
+<label className="workspace-label" style={labelStyle}>
                   <span style={{ marginBottom: '8px' }}>Block Model:</span>
                   <div 
                     onClick={() => setIsModelModalOpen(true)}
@@ -458,11 +202,12 @@ const PushableBlock = ({ onAddBlock, onFormChange }) => {
                     {blockData.blockGeometry ? (
                       <span style={{ fontSize: '0.8rem', color: '#7ee787' }}>{blockData.blockGeometry}</span>
                     ) : (
-                      <span style={{ fontSize: '0.8rem', opacity: 0.5 }}>Select model from library...</span>
+                      <span style={{ fontSize: '0.8rem', opacity: 0.5 }}>Select model...</span>
                     )}
                     <span style={{ fontSize: '0.75rem', fontWeight: 'bold', padding: '2px 8px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '4px' }}>Browse</span>
                   </div>
                 </label>
+)}
               </div>
 
               {/* MATERIAL INSTANCES SECTION */}
@@ -564,6 +309,7 @@ const PushableBlock = ({ onAddBlock, onFormChange }) => {
                   );
                 })}
 
+                {/* DEFAULT WILD (*) TEXTURE ROW */}
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr 1fr', gap: '12px', alignItems: 'center', backgroundColor: 'rgba(127, 176, 255, 0.05)', padding: '12px', borderRadius: '10px', border: '1px dashed #7fb0ff' }}>
                   <div style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#7fb0ff', textTransform: 'uppercase' }}>
                     * (Default All)
@@ -612,25 +358,41 @@ const PushableBlock = ({ onAddBlock, onFormChange }) => {
                 </div>
               </div>
 
-              {/* HITBOXES */}
+              {has('selection') && (
+
               <div style={{ border: '1px dashed #444c56', borderRadius: '16px', padding: '30px', textAlign: 'center', marginTop: '10px' }}>
-                <h3 style={{ margin: '0 0 10px 0', fontSize: '1.2rem', textTransform: 'uppercase' }}>Custom Selection Box Override (Variant 0)</h3>
-                <p style={{ opacity: 0.7, fontSize: '0.85rem', marginBottom: '24px' }}>Customize selection box coordinates specifically for variant 0 or leave empty for default.</p>
+                <h3 style={{ margin: '0 0 10px 0', fontSize: '1.2rem', textTransform: 'uppercase' }}>{has('collision') ? 'Custom Hitboxes' : 'Custom Selection Box'}</h3>
+                <p style={{ opacity: 0.7, fontSize: '0.85rem', marginBottom: '24px' }}>Drop or paste your Blockbench JSON array here.</p>
                 
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '24px' }}>
+                  {has('collision') && (
+<label className="workspace-label" style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
+                    <span style={{ marginBottom: '8px', fontWeight: 'bold' }}>Collision Box:</span>
+                    <textarea 
+                      className="workspace-input"
+                      style={{ resize: 'vertical', fontFamily: 'monospace', width: '100%' }} 
+                      rows={5} 
+                      value={blockData.collisionBox}
+                      onChange={(e) => handleUpdate('collisionBox', e.target.value)}
+                      placeholder='[{"origin": [-8, 0, -8], "size": [16, 16, 16]}]'
+                    />
+                  </label>
+)}
+
                   <label className="workspace-label" style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
-                    <span style={{ marginBottom: '8px', fontWeight: 'bold' }}>Selection Box (Variant 0):</span>
+                    <span style={{ marginBottom: '8px', fontWeight: 'bold' }}>Selection Box:</span>
                     <textarea 
                       className="workspace-input"
                       style={{ resize: 'vertical', fontFamily: 'monospace', width: '100%' }} 
                       rows={5} 
                       value={blockData.selectionBox}
                       onChange={(e) => handleUpdate('selectionBox', e.target.value)}
-                      placeholder='{"origin": [-3, 0, -2], "size": [5, 6.25, 4]}'
+                      placeholder='[{"origin": [-8, 0, -8], "size": [16, 16, 16]}]'
                     />
                   </label>
                 </div>
               </div>
+)}
             </section>
 
             {/* ACTION BUTTONS */}
@@ -650,7 +412,7 @@ const PushableBlock = ({ onAddBlock, onFormChange }) => {
         </div>
       </div>
 
-      {/* REUSABLE TEXTURE PICKER MODAL */}
+      {/* TEXTURE PICKER MODAL */}
       {isTextureModalOpen && (
         <TexturePickerModal 
           availableTextures={availableTextures} 
@@ -666,7 +428,7 @@ const PushableBlock = ({ onAddBlock, onFormChange }) => {
         />
       )}
 
-      {/* REUSABLE MODEL PICKER MODAL */}
+      {/* MODEL PICKER MODAL */}
       {isModelModalOpen && (
         <ModelPickerModal 
           currentSelected={blockData.blockGeometry}
@@ -687,4 +449,4 @@ const PushableBlock = ({ onAddBlock, onFormChange }) => {
   );
 };
 
-export default PushableBlock;
+export default BlockForm;

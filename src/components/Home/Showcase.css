@@ -1,0 +1,21 @@
+.showcase, .showcase * { background-color: transparent; }
+.showcase { width: 100%; padding: 36px 0 32px; background-color: #1e1f1f; border-block: 2px solid #3a3b3b; overflow: hidden; }
+.showcase_stage { position: relative; max-width: 1280px; margin: 0 auto; aspect-ratio: 1280 / 392; }
+.slide { position: absolute; top: 50%; translate: -50% -50%; padding: 0; cursor: pointer; border: 2px solid #4a4b4b; overflow: hidden; transition: all .6s ease; }
+.slide img { display: block; width: 100%; height: 100%; object-fit: cover; transition: filter .6s; }
+.slide.center { left: 50%; width: 54.4%; height: 100%; border: 3px solid #4d9a3a; z-index: 2; cursor: default; }
+.slide.left { left: 12.8%; width: 15%; height: 78%; }
+.slide.right { left: 87.2%; width: 15%; height: 78%; }
+.slide.left img, .slide.right img { filter: brightness(.6); }
+.slide.left:hover img, .slide.right:hover img { filter: brightness(.9); }
+.showcase_dots { display: flex; justify-content: center; gap: 8px; margin-top: 30px; }
+.showcase .showcase_dots button { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 6px; cursor: pointer; background-color: #7c837c; transition: width .3s; }
+.showcase .showcase_dots button[aria-current='true'] { width: 28px; background-color: #a4dd82; }
+@media (max-width: 640px) {
+  .showcase { padding: 20px 0; }
+  .showcase_stage { aspect-ratio: 16 / 10; }
+  .slide.center { width: 80%; }
+  .slide.left { left: 0; }
+  .slide.right { left: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .slide { transition: none; } }

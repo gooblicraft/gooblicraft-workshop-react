@@ -1,0 +1,12 @@
+.navbar, .navbar * { background-color: transparent; letter-spacing: 0; font-family: 'Minecraft-Ten', sans-serif; color: #2f3032; }
+.navbar { background-color: #e6e8eb; border-bottom: 2px solid #1e1e1f; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; min-height: 52px; padding: 6px 9% 6px 6.6%; }
+.branding { display: flex; align-items: center; gap: 14px; text-decoration: none; font-size: 24px; }
+.branding img { width: 36px; height: 36px; border-radius: 8px; }
+.branding span { color: #48494a; }
+.nav_links { display: flex; gap: clamp(20px, 6.8vw, 87px); font-size: 14px; }
+.nav_links a { text-decoration: none; }
+.nav_links a:hover, .nav_links a:focus-visible { color: #3c8527; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 640px) {
+  .navbar { padding: 8px 16px; justify-content: center; }
+  .branding { font-size: 19px; }
+}

@@ -1,21 +1,27 @@
-import React from 'react';
-import {Link} from "react-router-dom";
+import { NavLink, Link } from 'react-router-dom';
 import goobliIcon from './assets/goobli_icon.png';
+import './Navbar.css';
 
-function Navbar(){
+const LINKS = [
+  { to: '/', label: 'Home' },
+  { to: '/downloadpacks', label: 'Downloads' },
+  { to: '/about', label: 'Portfolio' },
+];
+
+function Navbar() {
   return (
-    <header className='navbar'>
-      <div className='branding'>
-        <img src={goobliIcon} alt="Goobli's Icon" className="goobli_icon" />
-        <h2 className="brand_title">Goobli's Workshop</h2>
-      </div>
-      <div className='nav_links'>
-          <Link to="/">Home</Link>
-          <Link to="/about">About</Link>
-          <Link to="/contact">Contact</Link>
-      </div>
+    <header className="navbar">
+      <Link className="branding" to="/">
+        <img src={goobliIcon} alt="" />
+        <span>Goobli’s Workshop</span>
+      </Link>
+      <nav className="nav_links">
+        {LINKS.map(({ to, label }) => (
+          <NavLink key={to} to={to} end>{label}</NavLink>
+        ))}
+      </nav>
     </header>
-  )
+  );
 }
 
-export default Navbar
+export default Navbar;
