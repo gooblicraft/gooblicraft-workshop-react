@@ -13,7 +13,7 @@ const ACTIONS = [
 ];
 
 const GetStarted = () => (
-  <section className="start">
+  <section className="start" id="get-started">
     <h2><img src={title} alt="Lets get started!" /></h2>
     <div className="start_grid">
       <nav className="start_actions">

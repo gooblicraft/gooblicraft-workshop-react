@@ -4,7 +4,7 @@ import './Navbar.css';
 
 const LINKS = [
   { to: '/', label: 'Home' },
-  { to: '/downloadpacks', label: 'Downloads' },
+  { to: '/', label: 'Downloads', section: 'get-started' },
   { to: '/about', label: 'Portfolio' },
 ];
 
@@ -16,9 +16,14 @@ function Navbar() {
         <span>Goobli’s Workshop</span>
       </Link>
       <nav className="nav_links">
-        {LINKS.map(({ to, label }) => (
-          <NavLink key={to} to={to} end>{label}</NavLink>
-        ))}
+        {LINKS.map(({ to, label, section }) =>
+          section ? (
+            // Opens the home page, which then scrolls to the section.
+            <Link key={label} to={to} state={{ section }}>{label}</Link>
+          ) : (
+            <NavLink key={label} to={to} end>{label}</NavLink>
+          ),
+        )}
       </nav>
     </header>
   );
