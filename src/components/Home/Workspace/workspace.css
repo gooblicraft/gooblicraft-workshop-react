@@ -1,0 +1,211 @@
+.bc, .bc * { box-sizing: border-box; background-color: transparent; letter-spacing: 0; }
+.bc_layout { display: grid; grid-template-columns: 230px minmax(0, 1fr) 228px; min-height: calc(100vh - 55px); text-align: left; background: url('../../../assets/workspace/dirt.png') #33261d; }
+.bc_side, .bc_queue { background-color: #3a2d21; border: 0 solid #241a12; padding: 14px 8px; }
+.bc.bc_side { background-color: #3a2d21; border-right-width: 1px; }
+.bc.bc_queue { background-color: #3a2d21; border-left-width: 1px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 14px 10px 10px; }
+.bc h3, .bc_btn, .bc_hero h2, .bc label > span:first-child { font-family: 'Minecraft-Ten', sans-serif; text-transform: uppercase; }
+.bc .bc_btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 14px; cursor: pointer; font-size: 17px; color: #fff; background-color: #5a4431; border: 2px solid #241a12; box-shadow: inset 0 2px 0 rgba(255,255,255,.18), inset 0 -2px 0 rgba(0,0,0,.3); }
+.bc .bc_btn:hover { filter: brightness(1.18); }
+.bc .bc_green { background-color: #3c8527; }
+.bc .bc_red { background-color: #8c3b36; }
+.bc_side > .bc_btn { width: 100%; font-size: 14px; }
+.bc_side h3 { margin: 16px 0 10px; text-align: center; font-size: 14px; color: #f0d9a8; }
+.bc_types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 6px; }
+.bc .bc_types button { height: 85px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 8px 2px 7px; cursor: pointer; font-size: 12px; line-height: 1.05; color: #fff; background-color: #5b4632; border: 2px solid #241a12; box-shadow: inset 0 0 0 1px #8a6c4c; }
+.bc .bc_types button:hover { filter: brightness(1.18); }
+.bc .bc_types button[aria-pressed='true'] { background-color: #243b29; border-color: #7fd86b; box-shadow: none; }
+.bc_types img { max-width: 100%; margin-block: auto; }
+.bc_main { padding: 33px 23px 40px; min-width: 0; }
+.bc_form { max-width: 936px; margin: 0 auto; }
+.bc .bc_hero { display: flex; align-items: center; gap: 13px; padding: 9px 12px; background-color: #6a462a; border: 3px solid #2a1b0f; box-shadow: inset 0 0 0 3px #8b6340; margin-bottom: 27px; }
+.bc_hero .bc_eyebrow { margin: 0; font-size: 12px; color: #f0d9a8; }
+.bc_hero h2 { margin: 0; font-size: 32px; line-height: 1; color: #fff; text-shadow: 2px 2px 0 #2a1b0f; }
+.bc_hero_grid { margin-left: auto; }
+.bc .bc_panel { display: flex; flex-direction: column; gap: 25px; padding: 26px 24px; background-color: #b1b4b8; border: 5px solid; border-color: #e4e5e7 #7b6650 #7b6650 #e4e5e7; }
+.bc_row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.bc label { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.bc label > span:first-child, .bc h3 { font-size: 16px; }
+.bc label > span:first-child, .bc .bc_box h3 { color: #15110d; }
+.bc .bc_hero p { color: #f0d9a8; }
+.bc .bc_input, .bc .bc_picker { width: 100%; height: 44px; padding: 8px 11px; font-size: 16px; color: #ece7df; background-color: #302c28; border: 2px solid #191614; border-radius: 0; }
+.bc select option { background-color: #302c28; }
+.bc textarea.bc_input { height: 118px; resize: vertical; font-size: 14px; }
+.bc .bc_picker { display: flex; align-items: center; justify-content: space-between; gap: 8px; cursor: pointer; font-size: 12px; text-transform: uppercase; }
+.bc_picker div { display: flex; align-items: center; gap: 8px; }
+.bc_picker div img { width: 26px; height: 26px; image-rendering: pixelated; }
+.bc .bc_browse { display: flex; align-items: center; gap: 6px; margin-left: auto; padding: 4px 9px; font-family: 'Minecraft-Ten', sans-serif; font-size: 13px; background-color: #5a4431; border: 2px solid #1c130c; }
+.bc .bc_box { display: flex; flex-direction: column; gap: 15px; padding: 18px; background-color: #a59d94; border: 2px solid; border-color: #7d766e #d6d0c6 #d6d0c6 #7d766e; }
+.bc_head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.bc .bc_head .bc_btn { font-size: 14px; padding: 4px 11px; }
+.bc .bc_default, .bc .bc_material { display: grid; gap: 12px; align-items: end; padding: 13px 12px; background-color: #c8c1b4; border: 1px solid #857c70; }
+.bc .bc_default { grid-template-columns: 176px minmax(0, 1fr) 169px; }
+.bc .bc_material { grid-template-columns: 1fr 1.4fr 1fr auto; }
+.bc .bc_star { align-self: center; text-align: center; font-size: 14px; text-transform: uppercase; color: #3b342c; }
+.bc .bc_hitboxes { padding: 22px 26px 28px; text-align: center; }
+.bc .bc_hitboxes h3 { margin: 0; font-size: 24px; }
+.bc .bc_hitboxes p { color: #3b342c; font-size: 16px; }
+.bc_boxes { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; text-align: left; }
+.bc .bc_actions { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 25px; padding: 6px 8px; background-color: #523823; border: 2px solid; border-color: #8b6340 #2a1b0f #2a1b0f #8b6340; }
+.bc .bc_list { background-color: #2f2218; border: 2px solid #1c130c; color: #cfc4b4; text-align: center; font-size: 14px; }
+.bc_list h3 { margin: 0; padding: 8px; font-size: 14px; color: #fff; border-bottom: 1px solid #1c130c; }
+.bc_list p { padding: 26px 8px; color: #cfc4b4; }
+.bc_item { display: flex; align-items: center; justify-content: space-between; gap: 6px; padding: 8px; text-align: left; overflow-wrap: anywhere; }
+.bc_item small { display: block; color: #f0d9a8; }
+.bc .bc_item .bc_btn { padding: 2px 8px; }
+.bc_queue_actions { display: flex; justify-content: space-between; gap: 6px; }
+.bc .bc_queue_actions .bc_btn { font-size: 13px; padding: 4px 10px; }
+.bc.bc_mobilebar { display: none; }
+@media (max-width: 900px) {
+  .bc_layout { display: block; }
+  .bc.bc_mobilebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px; background-color: #3a2d21; color: #fff; }
+  .bc.bc_side:not(.open), .bc.bc_queue:not(.open) { display: none; }
+  .bc_main { padding: 14px 10px; }
+  .bc_hero_grid { display: none; }
+}
+.bc .bc_hero p, .bc .bc_box p { margin: 0; text-transform: none; }
+.bc_layout .bc_main { background-color: transparent; }
+.bc .bc_input::placeholder { color: #cbc4b9; }
+.bc_types span { max-width: 6ch; text-align: center; }
+
+/* JSON preview popup */
+.bc.bc_overlay { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 16px; background-color: rgba(18,12,8,.75); text-align: left; }
+.bc .bc_modal { width: min(860px, 100%); max-height: 100%; display: flex; flex-direction: column; gap: 10px; padding: 10px; background-color: #3a2d21; border: 3px solid #1c130c; box-shadow: inset 0 0 0 2px #8b6340, 0 16px 40px rgba(0,0,0,.6); }
+.bc .bc_modal .bc_hero { margin: 0; }
+.bc .bc_modal .bc_hero h2 { font-size: clamp(18px, 3vw, 28px); }
+.bc .bc_modal .bc_hero .bc_btn { margin-left: auto; }
+.bc .bc_modal pre { flex: 1; min-height: 0; height: 55vh; margin: 0; padding: 14px 16px; overflow: auto; font: 13px/1.6 Consolas, Menlo, monospace; color: #a4dd82; background-color: #302c28; border: 2px solid #191614; }
+.bc .bc_modal .bc_actions { margin: 0; justify-content: flex-end; }
+
+/* Header icons keep their size; the crafting table frame is drawn here. */
+.bc_hero > img { flex: none; }
+.bc .bc_hero > img:first-child { box-sizing: border-box; width: 54px; height: 54px; max-width: none; padding: 3px; background-color: #362317; border: 2px solid; border-color: #25170b #956d45 #956d45 #25170b; }
+
+/* Queue: stays on screen, compact rows that open for editing. */
+.bc.bc_queue { position: sticky; top: 0; align-self: start; height: calc(100vh - 55px); }
+.bc .bc_list { min-height: 0; overflow-y: auto; }
+.bc .bc_item { gap: 4px; padding: 3px 5px; border-bottom: 1px solid #1c130c; }
+.bc .bc_item.editing { background-color: #243b29; box-shadow: inset 3px 0 0 #7fd86b; }
+.bc .bc_open { flex: 1; min-width: 0; display: flex; align-items: baseline; gap: 6px; padding: 3px 2px; cursor: pointer; font: inherit; font-size: 13px; text-align: left; color: #fff; border: 0; }
+.bc .bc_open span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bc .bc_open small { flex: none; font-size: 10px; color: #f0d9a8; }
+.bc .bc_open:hover span { color: #a4dd82; text-decoration: underline; }
+.bc .bc_item .bc_btn { flex: none; width: 22px; height: 22px; padding: 0; font-size: 11px; }
+@media (max-width: 900px) { .bc.bc_queue { position: static; height: auto; } }
+
+/* Model and texture picker fields */
+.bc .bc_field { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.bc .bc_field > span { font-family: 'Minecraft-Ten', sans-serif; font-size: 16px; text-transform: uppercase; color: #15110d; }
+.bc .bc_picker { padding: 0; gap: 0; cursor: default; text-transform: none; border: 2px dashed #6f665c; }
+.bc .bc_picker.filled { border: 2px solid #5fae46; }
+.bc .bc_picker:hover, .bc .bc_picker:focus-within { border-color: #9be27f; }
+.bc .bc_picker_main { flex: 1; min-width: 0; height: 100%; display: flex; align-items: center; gap: 9px; padding: 0 5px 0 8px; cursor: pointer; font: inherit; font-size: 14px; color: #cbc4b9; border: 0; text-align: left; }
+.bc .bc_picker.filled .bc_picker_main { color: #fff; }
+.bc .bc_picker_main > img { flex: none; width: 24px; height: 24px; object-fit: contain; image-rendering: pixelated; }
+.bc .bc_picker_text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bc .bc_picker_main .bc_browse { flex: none; text-transform: uppercase; color: #fff; }
+.bc .bc_picker_main:hover .bc_browse { background-color: #3c8527; }
+.bc .bc_picker_clear { flex: none; align-self: stretch; width: 32px; cursor: pointer; color: #cbc4b9; border: 0; border-left: 1px solid #4a443e; }
+.bc .bc_picker_clear:hover { background-color: #8c3b36; color: #fff; }
+
+/* Folder icon replaces the Browse button. 32x28 = exactly 2px per art pixel. */
+.bc .bc_folder { position: relative; flex: none; width: 32px; height: 28px; margin-right: 2px; transition: translate .15s; }
+.bc_folder svg { display: block; width: 32px; height: 28px; }
+.bc_folder img { position: absolute; left: 8px; top: 9px; width: 16px; height: 16px; object-fit: contain; image-rendering: pixelated; }
+.bc .bc_picker_main:hover .bc_folder, .bc .bc_picker_main:focus-visible .bc_folder { translate: 0 -2px; }
+
+/* Same structure as the design at every desktop width: sizes shrink, rows do not move. */
+.bc_form { container-type: inline-size; }
+.bc_row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bc .bc_default { grid-template-columns: minmax(0, 176fr) minmax(0, 447fr) minmax(0, 169fr); }
+.bc .bc_material { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr) auto; }
+.bc_boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bc_head { flex-wrap: nowrap; }
+
+@container (max-width: 760px) {
+  .bc .bc_panel { padding: 14px; gap: 18px; }
+  .bc_row { gap: 10px; }
+  .bc .bc_box { padding: 10px; }
+  .bc .bc_default, .bc .bc_material { gap: 8px; padding: 9px 8px; }
+  .bc .bc_default { grid-template-columns: minmax(0, 1fr) minmax(0, 2.6fr) minmax(0, 1.5fr); }
+  .bc label, .bc .bc_field { gap: 8px; }
+  .bc label > span:first-child, .bc .bc_field > span, .bc .bc_head h3 { font-size: 12px; }
+  .bc .bc_head .bc_btn { flex: none; font-size: 11px; padding: 3px 8px; }
+  .bc .bc_input, .bc .bc_picker { height: 38px; padding-inline: 7px; font-size: 12px; }
+  .bc .bc_picker { padding: 0; }
+  .bc .bc_picker_main { font-size: 11px; gap: 5px; }
+  .bc .bc_star { font-size: 10px; }
+  .bc textarea.bc_input { height: 100px; font-size: 11px; }
+  .bc .bc_hitboxes { padding: 14px 10px; }
+  .bc_boxes { gap: 10px; }
+  .bc .bc_hero h2 { font-size: 22px; }
+}
+
+/* Phones only: stack. */
+@container (max-width: 440px) {
+  .bc_row, .bc .bc_default, .bc .bc_material, .bc_boxes { grid-template-columns: minmax(0, 1fr); }
+  .bc_head { flex-wrap: wrap; }
+}
+
+@media (min-width: 901px) and (max-width: 1250px) {
+  .bc_layout { grid-template-columns: 188px minmax(0, 1fr) 172px; }
+  .bc_main { padding: 20px 12px 30px; }
+  .bc .bc_types button { height: 72px; font-size: 10px; }
+  .bc_types img { max-height: 36px; }
+  .bc .bc_side > .bc_btn { font-size: 11px; padding-inline: 4px; }
+}
+@media (min-width: 901px) and (max-width: 1250px) {
+  .bc.bc_queue { padding-inline: 7px; }
+  .bc .bc_queue_actions .bc_btn { white-space: nowrap; font-size: 11px; padding: 4px 6px; gap: 4px; }
+}
+
+/* Model picker popup */
+.bc .bc_picker_modal { max-height: min(85vh, 640px); }
+.bc_tools > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.bc_tools > div > div:first-child { flex: 1; min-width: 200px; }
+.bc_tools > div > div:last-child { display: flex; flex-wrap: wrap; gap: 8px; }
+.bc .bc_btn:disabled { cursor: not-allowed; opacity: .45; filter: none; }
+.bc .bc_models { flex: 1; min-height: 180px; overflow-y: auto; padding: 14px; text-align: center; color: #3b342c; background-color: #c8c1b4; border: 2px solid; border-color: #7d766e #e4ded2 #e4ded2 #7d766e; }
+.bc .bc_models p { padding: 46px 10px; font-size: 15px; }
+.bc_grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px; text-align: left; }
+.bc .bc_card { display: flex; flex-direction: column; gap: 8px; padding: 9px; cursor: pointer; color: #fff; background-color: #5b4632; border: 2px solid #241a12; box-shadow: inset 0 0 0 1px #8a6c4c; }
+.bc .bc_card:hover { border-color: #f0d9a8; }
+.bc .bc_card.selected { background-color: #243b29; border-color: #7fd86b; }
+.bc_card > div:first-child { display: flex; align-items: center; justify-content: space-between; gap: 6px; overflow-wrap: anywhere; font-size: 13px; }
+.bc_card > div:first-child > div { display: flex; align-items: center; gap: 5px; flex: none; }
+.bc .bc_tag { font-size: 10px; color: #f0d9a8; }
+.bc .bc_card .bc_btn { width: 22px; height: 22px; padding: 0; font-size: 13px; }
+.bc .bc_preview { height: 110px; padding: 10px; overflow: hidden; background-color: #302c28; border: 2px solid #191614; }
+.bc .bc_models p, .bc .bc_models p b { color: #3b342c; }
+
+/* Texture picker popup */
+.bc .bc_textures { grid-template-columns: repeat(auto-fill, minmax(115px, 1fr)); }
+.bc .bc_textures .bc_card { position: relative; align-items: stretch; text-align: center; font-size: 12px; overflow-wrap: anywhere; }
+.bc .bc_textures .bc_card > .bc_btn { position: absolute; top: 3px; right: 3px; z-index: 1; }
+.bc .bc_textures .bc_card > .bc_preview { height: 76px; display: flex; align-items: center; justify-content: center; }
+.bc_textures .bc_preview img { width: 54px; height: 54px; object-fit: contain; image-rendering: pixelated; }
+.bc.bc_overlay .bc_loading { position: fixed; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; color: #fff; background-color: rgba(18,12,8,.9); }
+.bc_loading progress { width: min(400px, 80%); accent-color: #7fd86b; }
+
+.bc_hero img[src] { image-rendering: pixelated; }
+.bc .bc_picker_modal .bc_hero > img:first-child { object-fit: contain; padding: 7px; }
+
+/* Switch between Block Creator and Pack Generator */
+.bc .bc_switch { justify-content: flex-start; gap: 10px; min-height: 52px; padding: 6px 12px; font-size: 16px; line-height: 1.1; text-align: left; }
+.bc .bc_switch img { flex: none; width: 34px; height: 34px; object-fit: contain; image-rendering: pixelated; }
+.bc .bc_side > .bc_switch { font-size: 14px; padding: 6px 8px; gap: 8px; }
+.bc.bc_switchbar { display: flex; padding: 12px 16px; background-color: #3a2d21; border-bottom: 2px solid #241a12; }
+@media (min-width: 901px) and (max-width: 1250px) { .bc .bc_side > .bc_switch { font-size: 12px; } .bc .bc_switch img { width: 28px; height: 28px; } }
+
+.bc.bc_switchbar.redstone { background-color: #2a1d1d; border-bottom-color: #ff2d1e; }
+.bc.redstone .bc_switch { background-color: #6e2620; border-color: #120808; box-shadow: inset 0 2px 0 rgba(255,255,255,.18), 0 0 10px rgba(255,45,30,.45); }
+
+.bc.redstone .bc_switch { transition: scale .15s, filter .15s; } .bc.redstone .bc_switch:hover { scale: 1.04; filter: brightness(1.15); }
+
+.bc .bc_hint, .bc .bc_arrow { display: none; }
+.bc .bc_selected b { font-family: 'Minecraft-Ten', sans-serif; font-weight: 400; color: #7fd86b; }
+
+/* Pack Generator and Queue share one row; the Queue button is only needed on small screens. */
+.bc .bc_top { display: flex; gap: 8px; }
+.bc .bc_top .bc_switch { flex: 1; min-width: 0; }
+.bc .bc_top .bc_queue_toggle { display: none; }
+@media (max-width: 900px) { .bc .bc_top .bc_queue_toggle { display: inline-flex; flex: none; min-height: 52px; font-size: 15px; } }

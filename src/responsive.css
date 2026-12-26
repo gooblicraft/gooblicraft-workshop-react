@@ -1,0 +1,57 @@
+/* Phone and tablet adjustments for the whole site. */
+
+/* Tablet and phone (up to 900px) */
+@media (max-width: 900px) {
+  .nav_links a { padding: 10px 4px; }
+
+  /* Block Creator: block types become a swipeable strip, the queue opens under the top bar. */
+  .bc_layout { display: flex; flex-direction: column; }
+  .bc.bc_mobilebar { order: 0; }
+  .bc.bc_mobilebar > .bc_btn:first-child { display: none; }
+  .bc.bc_side, .bc.bc_side:not(.open) { order: 1; display: flex; align-items: center; gap: 10px; padding: 10px; overflow-x: auto; border-width: 0 0 2px; }
+  .bc.bc_side > .bc_switch { flex: none; width: auto; height: 76px; }
+  .bc_side h3 { display: none; }
+  .bc_types { display: flex; gap: 6px; }
+  .bc .bc_types button { flex: none; width: 70px; height: 76px; }
+  .bc.bc_queue { order: 2; max-height: 60vh; overflow-y: auto; }
+  .bc_main { order: 3; }
+  .bc .bc_item .bc_btn { width: 36px; height: 36px; }
+  .bc .bc_open { padding: 10px 2px; }
+  .bc .bc_queue_actions .bc_btn { flex: 1; min-height: 44px; }
+}
+
+/* Touch screens: bigger targets, and 16px text so iPhones do not zoom into inputs. */
+@media (pointer: coarse), (max-width: 640px) {
+  .bc .bc_input, .bc textarea.bc_input, .workspace-page .workspace-input { font-size: 16px; min-height: 44px; }
+  .bc .bc_picker, .bc .bc_btn, .workspace-page .workspace-button { min-height: 44px; }
+  .bc .bc_picker_main { font-size: 13px; }
+  .bc .bc_picker_clear { width: 44px; }
+  .showcase .showcase_dots button { position: relative; }
+  .showcase_dots button::after { content: ''; position: absolute; inset: -14px -4px; }
+}
+
+/* Phone */
+@media (max-width: 640px) {
+  .bc .bc_actions { flex-direction: column; gap: 8px; }
+  .bc .bc_actions .bc_btn { width: 100%; }
+  .bc .bc_modal .bc_actions .bc_btn { min-height: 44px; }
+  .bc.bc_overlay { padding: 8px; }
+  .bc .bc_picker_modal { max-height: 92vh; }
+  .bc_tools > div > div:last-child, .bc_tools > div > div:last-child .bc_btn { width: 100%; }
+  .bc_grid { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
+  .workspace-page { padding: 16px 10px 28px; }
+  .workspace-page .workspace-actions-row .workspace-button, .workspace-page .workspace-preview-actions .workspace-button { width: 100%; }
+}
+@media (max-width: 900px) { .bc.bc_queue { align-self: stretch; height: auto; position: static; } }
+
+/* Block type slider: full-width switch button, hint, arrows and a thick scroll bar. */
+@media (max-width: 900px) {
+  .bc.bc_side, .bc.bc_side:not(.open) { flex-direction: column; align-items: stretch; overflow: visible; gap: 8px; }
+  .bc.bc_side > .bc_switch { width: 100%; height: auto; justify-content: center; }
+  .bc .bc_hint { display: block; margin: 0; text-align: center; font-size: 13px; color: #ffe2a8; }
+  .bc_slider { display: flex; align-items: stretch; gap: 6px; }
+  .bc .bc_slider .bc_arrow { display: block; flex: none; width: 40px; padding: 0; font-size: 30px; background-color: #3c8527; }
+  .bc_types { flex: 1; min-width: 0; overflow-x: auto; padding-bottom: 8px; scroll-snap-type: x proximity; scrollbar-color: #7fd86b #1c130c; }
+  .bc .bc_types button { scroll-snap-align: start; }
+  .bc.bc_mobilebar .bc_selected { font-size: 14px; }
+}

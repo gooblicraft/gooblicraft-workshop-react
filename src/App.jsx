@@ -8,6 +8,7 @@ import Navbar from "./Navbar";
 import DownloadPacks from "./DownloadPacks";
 import Workspace from "./components/Home/Workspace";
 
+import './responsive.css';
 function App() {
   // DITO NA NAKALAGAY ANG GLOBAL STATE PARA HINDI MABURA KAHIT LUMIPAT KA NG PAGE
   const [dirHandle, setDirHandle] = useState(null);

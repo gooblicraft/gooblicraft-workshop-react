@@ -1,3 +1,4 @@
+import torch from '../../../assets/workspace/redstone.png';
 import React, { useState } from 'react';
 import { generateUUID } from '../../../utils/uuid';
 import usePackIcon from '../../../hooks/usePackIcon';
@@ -181,6 +182,7 @@ const PackGenerator = () => {
     <div className="workspace-page">
       <div className="workspace-shell">
         <div className="workspace-hero">
+          <img className="workspace-torch" src={torch} alt="" />
           <div>
             <p className="workspace-eyebrow">Workspace</p>
             <h2 className="workspace-title">Make Your Own Add-on</h2>

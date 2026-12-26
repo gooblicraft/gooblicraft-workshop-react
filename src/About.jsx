@@ -2,7 +2,7 @@ import React from 'react'
 
 function About(){
   return (
-    <div>WELCOME TO About Page</div>
+    <div style={{ padding: '3rem 1rem', textAlign: 'center' }}>WELCOME TO About Page</div>
   )
 }
 

@@ -1,15 +1,18 @@
 import { useState } from 'react';
 import ModelPickerModal from './ModelPickerModal';
 import TexturePickerModal from './TexturePickerModal';
+import { icon } from './icons';
+import './workspace.css';
+import PickerField from './PickerField';
 import ManifestModal from './ManifestModal';
 import { formatBlockJson } from './blocks/shared';
 import { useTextures } from '../../../hooks/TextureContext';
 
-const BlockForm = ({ type, onAddBlock, onFormChange }) => {
+const BlockForm = ({ type, initialData, onAddBlock, onFormChange }) => {
   const has = (field) => type.fields.includes(field);
   const { textures: availableTextures } = useTextures();
 
-  const [blockData, setBlockData] = useState({
+  const [blockData, setBlockData] = useState(initialData || {
     blockId: '',
     blockName: '',
     blockGroupMenu: type.category,
@@ -86,16 +89,6 @@ const BlockForm = ({ type, onAddBlock, onFormChange }) => {
     }
   };
 
-  const labelStyle = { 
-    display: 'flex', 
-    flexDirection: 'column', 
-    alignItems: 'center', 
-    textAlign: 'center',
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
-    fontSize: '0.8rem',
-    marginBottom: '8px'
-  };
 
   const selectedTexObj = availableTextures.find(t => {
     const clean = t.name.replace(/\.[^/.]+$/, "").trim().toLowerCase();
@@ -104,31 +97,32 @@ const BlockForm = ({ type, onAddBlock, onFormChange }) => {
   });
 
   return (
-    <div className="workspace-page" >
-      <div className="workspace-shell">
+    <>
+      <div className="bc bc_form">
         
         {/* HERO SECTION */}
-        <div className="workspace-hero" style={{ textAlign: 'center', paddingBottom: '5px', paddingTop: '0px'}}>
+        <div className="bc_hero">
+          <img src={icon('table')} alt="" />
           <div>
-            <p className="workspace-eyebrow" style={{ letterSpacing: '2px' }}>WORKSPACE</p>
-            <h2 className="workspace-title">{type.title}</h2>
+            <p className="bc_eyebrow">WORKSPACE</p>
+            <h2>{type.title}</h2>
           </div>
+          <img className="bc_hero_grid" src={icon('grid')} alt="" />
         </div>
 
         {/* MAIN CONTAINER */}
-        <div style={{ display: 'flex', justifyContent: 'center', maxWidth: '1000px', margin: '0 auto', width: '100%' }}>
+        <div>
           
-          <div style={{ width: '100%' }}>
-            <section className="workspace-panel" style={{ padding: '30px' }}>
+          <div>
+            <section className="bc_panel">
               
               {/* ROW 1 */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '24px' }}>
-                <label className="workspace-label" style={labelStyle}>
-                  <span style={{ marginBottom: '8px' }}>Block Identifier:</span>
+              <div className="bc_row">
+                <label className="bc_label">
+                  <span>Block Identifier:</span>
                   <input 
                     type='text' 
-                    className="workspace-input" 
-                    style={{ width: '100%' }} 
+                    className="bc_input" 
                     value={blockData.blockId} 
                     onChange={(e) => {
                         const formattedValue = e.target.value.replace(/\s+/g, '_'); 
@@ -138,12 +132,11 @@ const BlockForm = ({ type, onAddBlock, onFormChange }) => {
                   />               
                 </label>
 
-                <label className="workspace-label" style={labelStyle}>
-                  <span style={{ marginBottom: '8px' }}>Identifier Name:</span>
+                <label className="bc_label">
+                  <span>Identifier Name:</span>
                   <input 
                     type='text' 
-                    className="workspace-input" 
-                    style={{ width: '100%' }} 
+                    className="bc_input" 
                     value={blockData.blockName} 
                     onChange={(e) => {
                         const formattedValue = e.target.value.replace(/\s+/g, '_'); 
@@ -153,18 +146,18 @@ const BlockForm = ({ type, onAddBlock, onFormChange }) => {
                   />               
                 </label>
 
-                <label className="workspace-label" style={labelStyle}>
-                  <span style={{ marginBottom: '8px' }}>Display Name:</span>
-                  <input type='text' className="workspace-input" style={{ width: '100%' }} value={blockData.blockDisplayName} onChange={(e) => handleUpdate('blockDisplayName', e.target.value)} placeholder="Custom Block" />
+                <label className="bc_label">
+                  <span>Display Name:</span>
+                  <input type='text' className="bc_input" value={blockData.blockDisplayName} onChange={(e) => handleUpdate('blockDisplayName', e.target.value)} placeholder="Custom Block" />
                 </label>
               </div>
 
               {/* ROW 2: Category Menu, Category Group, Block Model */}
-              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '20px', marginBottom: '24px' }}>
+              <div className="bc_row">
                 {has('category') && (
-<label className="workspace-label" style={labelStyle}>
-                  <span style={{ marginBottom: '8px' }}>Category Menu:</span>
-                  <select className="workspace-input" style={{ width: '100%' }} value={blockData.blockGroupMenu} onChange={(e) => handleUpdate('blockGroupMenu', e.target.value)}>
+<label className="bc_label">
+                  <span>Category Menu:</span>
+                  <select className="bc_input" value={blockData.blockGroupMenu} onChange={(e) => handleUpdate('blockGroupMenu', e.target.value)}>
                     <option value="construction">Construction</option>
                     <option value="equipment">Equipment</option>
                     <option value="items">Items</option>
@@ -174,60 +167,32 @@ const BlockForm = ({ type, onAddBlock, onFormChange }) => {
 )}
 
                 {has('group') && (
-<label className="workspace-label" style={labelStyle}>
-                  <span style={{ marginBottom: '8px' }}>Category Group:</span>
-                  <input type='text' className="workspace-input" style={{ width: '100%' }} value={blockData.blockGroup} onChange={(e) => handleUpdate('blockGroup', e.target.value)} placeholder="custom_block_group" />
+<label className="bc_label">
+                  <span>Category Group:</span>
+                  <input type='text' className="bc_input" value={blockData.blockGroup} onChange={(e) => handleUpdate('blockGroup', e.target.value)} placeholder="custom_block_group" />
                 </label>
 )}
 
                 {has('model') && (
-<label className="workspace-label" style={labelStyle}>
-                  <span style={{ marginBottom: '8px' }}>Block Model:</span>
-                  <div 
-                    onClick={() => setIsModelModalOpen(true)}
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      padding: '8px 12px',
-                      backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                      border: '1px solid #444c56',
-                      borderRadius: '8px',
-                      cursor: 'pointer',
-                      width: '100%',
-                      minHeight: '42px',
-                      boxSizing: 'border-box'
-                    }}
-                  >
-                    {blockData.blockGeometry ? (
-                      <span style={{ fontSize: '0.8rem', color: '#7ee787' }}>{blockData.blockGeometry}</span>
-                    ) : (
-                      <span style={{ fontSize: '0.8rem', opacity: 0.5 }}>Select model...</span>
-                    )}
-                    <span style={{ fontSize: '0.75rem', fontWeight: 'bold', padding: '2px 8px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '4px' }}>Browse</span>
-                  </div>
-                </label>
+<PickerField
+                  label="Block Model:"
+                  value={blockData.blockGeometry}
+                  placeholder="Choose a model"
+                  onOpen={() => setIsModelModalOpen(true)}
+                  onClear={() => handleUpdate('blockGeometry', '')}
+                />
 )}
               </div>
 
               {/* MATERIAL INSTANCES SECTION */}
-              <div style={{ border: '1px solid rgba(255, 255, 255, 0.1)', borderRadius: '16px', padding: '20px', marginBottom: '24px', backgroundColor: 'transparent' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                  <h3 style={{ margin: 0, fontSize: '0.9rem', color: '#7fb0ff', textTransform: 'uppercase' }}>Material Instances (Textures & Renders)</h3>
+              <div className="bc_box">
+                <div className="bc_head">
+                  <h3>Material Instances (Textures & Renders)</h3>
                   <button 
+                    className="bc_btn bc_green"
                     onClick={handleAddMaterialInstance}
-                    style={{ 
-                      padding: '6px 12px', 
-                      fontSize: '0.75rem', 
-                      backgroundColor: 'rgba(126, 231, 135, 0.15)', 
-                      border: '1px solid #7ee787', 
-                      borderRadius: '6px', 
-                      color: '#7ee787', 
-                      cursor: 'pointer',
-                      fontWeight: 'bold'
-                    }}
                   >
-                    + Add Material ({blockData.materialInstances.length}/10)
+                    <img src={icon('add')} alt="" />+ Add Material ({blockData.materialInstances.length}/10)
                   </button>
                 </div>
 
@@ -239,55 +204,31 @@ const BlockForm = ({ type, onAddBlock, onFormChange }) => {
                   });
 
                   return (
-                    <div key={index} style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr auto', gap: '12px', alignItems: 'center', marginBottom: '12px', backgroundColor: 'transparent', padding: '12px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.08)' }}>
-                      <label style={{ display: 'flex', flexDirection: 'column', fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase', color: '#fff' }}>
-                        <span style={{ marginBottom: '4px' }}>Material Name:</span>
+                    <div className="bc_material" key={index}>
+                      <label>
+                        <span>Material Name:</span>
                         <input 
                           type="text" 
-                          className="workspace-input" 
+                          className="bc_input" 
                           value={inst.materialName} 
                           onChange={(e) => handleUpdateMaterialInstance(index, 'materialName', e.target.value)} 
-                          placeholder="material_name" 
-                          style={{ width: '100%', padding: '6px 10px', fontSize: '0.8rem' }}
+                          placeholder="material_name"
                         />
                       </label>
 
-                      <label style={{ display: 'flex', flexDirection: 'column', fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase', color: '#fff' }}>
-                        <span style={{ marginBottom: '4px' }}>Texture:</span>
-                        <div 
-                          onClick={() => {
-                            setActiveTextureTarget(index);
-                            setIsTextureModalOpen(true);
-                          }}
-                          style={{
-                            display: 'flex',
-                            alignItems: 'center',
-                            justifyContent: 'space-between',
-                            padding: '6px 10px',
-                            backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                            border: '1px solid #444c56',
-                            borderRadius: '6px',
-                            cursor: 'pointer',
-                            minHeight: '32px'
-                          }}
-                        >
-                          {customTexObj ? (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                              <img src={customTexObj.url} alt="" style={{ width: '18px', height: '18px', objectFit: 'contain', imageRendering: 'pixelated' }} />
-                              <span style={{ fontSize: '0.75rem', color: '#7ee787' }}>{customTexObj.name.replace(/\.[^/.]+$/, "")}</span>
-                            </div>
-                          ) : (
-                            <span style={{ fontSize: '0.75rem', opacity: 0.5 }}>Select texture...</span>
-                          )}
-                          <span style={{ fontSize: '0.65rem', padding: '1px 6px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '3px' }}>Browse</span>
-                        </div>
-                      </label>
+                      <PickerField
+                        label="Texture:" emblem="painting"
+                        value={inst.texture}
+                        placeholder="Choose a texture"
+                        preview={customTexObj?.url}
+                        onOpen={() => { setActiveTextureTarget(index); setIsTextureModalOpen(true); }}
+                        onClear={() => handleUpdateMaterialInstance(index, 'texture', '')}
+                      />
 
-                      <label style={{ display: 'flex', flexDirection: 'column', fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase', color: '#fff' }}>
-                        <span style={{ marginBottom: '4px' }}>Render Method:</span>
+                      <label>
+                        <span>Render Method:</span>
                         <select 
-                          className="workspace-input" 
-                          style={{ width: '100%', padding: '6px 10px', fontSize: '0.8rem' }} 
+                          className="bc_input" 
                           value={inst.renderMethod} 
                           onChange={(e) => handleUpdateMaterialInstance(index, 'renderMethod', e.target.value)}
                         >
@@ -299,8 +240,8 @@ const BlockForm = ({ type, onAddBlock, onFormChange }) => {
                       </label>
 
                       <button 
-                        onClick={() => handleRemoveMaterialInstance(index)}
-                        style={{ background: 'rgba(215, 58, 73, 0.2)', border: '1px solid #da3633', color: '#ff7b72', width: '32px', height: '32px', borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold', marginTop: '16px' }}
+                        className="bc_btn bc_red"
+                          onClick={() => handleRemoveMaterialInstance(index)}
                         title="Remove Material"
                       >
                         ✕
@@ -310,45 +251,23 @@ const BlockForm = ({ type, onAddBlock, onFormChange }) => {
                 })}
 
                 {/* DEFAULT WILD (*) TEXTURE ROW */}
-                <div style={{ display: 'grid', gridTemplateColumns: '1fr 2fr 1fr', gap: '12px', alignItems: 'center', backgroundColor: 'rgba(127, 176, 255, 0.05)', padding: '12px', borderRadius: '10px', border: '1px dashed #7fb0ff' }}>
-                  <div style={{ fontSize: '0.75rem', fontWeight: 'bold', color: '#7fb0ff', textTransform: 'uppercase' }}>
+                <div className="bc_default">
+                  <div className="bc_star">
                     * (Default All)
                   </div>
 
-                  <label style={{ display: 'flex', flexDirection: 'column', fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase', color: '#fff' }}>
-                    <span style={{ marginBottom: '4px' }}>Default Texture:</span>
-                    <div 
-                      onClick={() => {
-                        setActiveTextureTarget('default');
-                        setIsTextureModalOpen(true);
-                      }}
-                      style={{
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'space-between',
-                        padding: '6px 10px',
-                        backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                        border: '1px solid #444c56',
-                        borderRadius: '6px',
-                        cursor: 'pointer',
-                        minHeight: '32px'
-                      }}
-                    >
-                      {selectedTexObj ? (
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <img src={selectedTexObj.url} alt="" style={{ width: '18px', height: '18px', objectFit: 'contain', imageRendering: 'pixelated' }} />
-                          <span style={{ fontSize: '0.75rem', color: '#7ee787' }}>{selectedTexObj.name.replace(/\.[^/.]+$/, "")}</span>
-                        </div>
-                      ) : (
-                        <span style={{ fontSize: '0.75rem', opacity: 0.5 }}>Select default texture...</span>
-                      )}
-                      <span style={{ fontSize: '0.65rem', padding: '1px 6px', backgroundColor: 'rgba(255,255,255,0.1)', borderRadius: '3px' }}>Browse</span>
-                    </div>
-                  </label>
+                  <PickerField
+                    label="Default Texture:" emblem="painting"
+                    value={blockData.blockTexture}
+                    placeholder="Choose a texture"
+                    preview={selectedTexObj?.url}
+                    onOpen={() => { setActiveTextureTarget('default'); setIsTextureModalOpen(true); }}
+                    onClear={() => handleUpdate('blockTexture', '')}
+                  />
 
-                  <label style={{ display: 'flex', flexDirection: 'column', fontSize: '0.75rem', fontWeight: 'bold', textTransform: 'uppercase', color: '#fff' }}>
-                    <span style={{ marginBottom: '4px' }}>Default Render:</span>
-                    <select className="workspace-input" style={{ width: '100%', padding: '6px 10px', fontSize: '0.8rem' }} value={blockData.blockRender} onChange={(e) => handleUpdate('blockRender', e.target.value)}>
+                  <label>
+                    <span>Default Render:</span>
+                    <select className="bc_input" value={blockData.blockRender} onChange={(e) => handleUpdate('blockRender', e.target.value)}>
                       <option value="opaque">Opaque</option>
                       <option value="alpha_test">Alpha Test</option>
                       <option value="blend">Blend</option>
@@ -360,34 +279,32 @@ const BlockForm = ({ type, onAddBlock, onFormChange }) => {
 
               {has('selection') && (
 
-              <div style={{ border: '1px dashed #444c56', borderRadius: '16px', padding: '30px', textAlign: 'center', marginTop: '10px' }}>
-                <h3 style={{ margin: '0 0 10px 0', fontSize: '1.2rem', textTransform: 'uppercase' }}>{has('collision') ? 'Custom Hitboxes' : 'Custom Selection Box'}</h3>
-                <p style={{ opacity: 0.7, fontSize: '0.85rem', marginBottom: '24px' }}>Drop or paste your Blockbench JSON array here.</p>
+              <div className="bc_box bc_hitboxes">
+                <h3>{has('collision') ? 'Custom Hitboxes' : 'Custom Selection Box'}</h3>
+                <p>Drop or paste your Blockbench JSON array here.</p>
                 
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '24px' }}>
+                <div className="bc_boxes">
                   {has('collision') && (
-<label className="workspace-label" style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
-                    <span style={{ marginBottom: '8px', fontWeight: 'bold' }}>Collision Box:</span>
+<label className="bc_label">
+                    <span>Collision Box:</span>
                     <textarea 
-                      className="workspace-input"
-                      style={{ resize: 'vertical', fontFamily: 'monospace', width: '100%' }} 
+                      className="bc_input" 
                       rows={5} 
                       value={blockData.collisionBox}
                       onChange={(e) => handleUpdate('collisionBox', e.target.value)}
-                      placeholder='[{"origin": [-8, 0, -8], "size": [16, 16, 16]}]'
+                      placeholder={'[{"origin": [-8, 0, -8],\n"size": [16, 16, 16]}]'}
                     />
                   </label>
 )}
 
-                  <label className="workspace-label" style={{ display: 'flex', flexDirection: 'column', textAlign: 'left' }}>
-                    <span style={{ marginBottom: '8px', fontWeight: 'bold' }}>Selection Box:</span>
+                  <label className="bc_label">
+                    <span>Selection Box:</span>
                     <textarea 
-                      className="workspace-input"
-                      style={{ resize: 'vertical', fontFamily: 'monospace', width: '100%' }} 
+                      className="bc_input" 
                       rows={5} 
                       value={blockData.selectionBox}
                       onChange={(e) => handleUpdate('selectionBox', e.target.value)}
-                      placeholder='[{"origin": [-8, 0, -8], "size": [16, 16, 16]}]'
+                      placeholder={'[{"origin": [-8, 0, -8],\n"size": [16, 16, 16]}]'}
                     />
                   </label>
                 </div>
@@ -396,15 +313,15 @@ const BlockForm = ({ type, onAddBlock, onFormChange }) => {
             </section>
 
             {/* ACTION BUTTONS */}
-            <div className="workspace-actions-row" style={{ marginTop: '20px', display: 'flex', gap: '16px', alignItems: 'center', flexWrap: 'wrap' }}>
-              <button className="workspace-button workspace-button--secondary" onClick={() => setShowPreview(true)}>
-                Show Manifest
+            <div className="bc_actions">
+              <button className="bc_btn" onClick={() => setShowPreview(true)}>
+                <img src={icon('book')} alt="" />Show Manifest
               </button>
-              <button className="workspace-button workspace-button--secondary" onClick={copyToClipboard}>
-                Copy JSON
+              <button className="bc_btn" onClick={copyToClipboard}>
+                <img src={icon('copy')} alt="" />Copy JSON
               </button>
-              <button className="workspace-button workspace-button--primary" onClick={handleAddToQueue}>
-                Add to Queue
+              <button className="bc_btn bc_green" onClick={handleAddToQueue}>
+                <img src={icon('queue')} alt="" />{initialData ? 'Update Block' : 'Add to Queue'}
               </button>
             </div>
           </div>
@@ -445,7 +362,7 @@ const BlockForm = ({ type, onAddBlock, onFormChange }) => {
           setShowPreview={setShowPreview}
         />
       )}
-    </div>
+    </>
   );
 };
 

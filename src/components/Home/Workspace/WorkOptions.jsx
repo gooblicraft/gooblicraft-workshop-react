@@ -1,112 +1,28 @@
-import React, { useMemo, useState } from 'react';
+import { useState } from 'react';
 import PackGenerator from './PackGenerator';
 import BlockCreator from './BlockCreator';
-import packGeneratorIcon from '../../../assets/pack_generator.svg';
-import blockGeneratorIcon from '../../../assets/block_generator.svg';
-import textureStorageIcon from '../../../assets/texture_storage.svg';
-import modelStorageIcon from '../../../assets/model_storage.svg';
-import './WorkOptions.css';
+import { icon } from './icons';
+import './workspace.css';
 
-const WorkOptions = ({ dirHandle, setDirHandle, textures, setTextures }) => {
-  const [selectedTool, setSelectedTool] = useState(null);
+const WorkOptions = () => {
+  const [tool, setTool] = useState('block');
 
-  const options = useMemo(
-    () => [
-      {
-        id: 'pack',
-        title: 'Pack Generator',
-        description: 'Create addon packs, set basic metadata, and generate the starter folder structure.',
-        buttonLabel: 'Open pack generator',
-        imageLabel: 'Pack generator preview',
-        imageStyle: 'work-option-card__image--pack',
-        icon: packGeneratorIcon,
-      },
-      {
-        id: 'block',
-        title: 'Block Creator',
-        description: 'Build a block prototype with a temporary workspace while the full editor is being prepared.',
-        buttonLabel: 'Open block creator',
-        imageLabel: 'Block creator preview',
-        imageStyle: 'work-option-card__image--block',
-        icon: blockGeneratorIcon,
-      },
-    ],
-    []
-  );
-
-  const renderSelectedTool = () => {
-    switch (selectedTool) {
-      case 'block':
-        return <BlockCreator/>;
-      case 'pack':
-        return <PackGenerator />;
-      default:
-        return null;
-    }
-  };
-
-  if (selectedTool) {
-    return (
-      <div className="work-options-tool-screen">
-        <button
-          type="button"
-          className="work-options-back-button"
-          onClick={() => setSelectedTool(null)}
-        >
-          Back to options
-        </button>
-        {renderSelectedTool()}
-      </div>
-    );
-  }
-
+  // Both tools stay loaded, so switching keeps your form and block queue.
   return (
-    <div className="work-options-page">
-      <section className="work-options-hero">
-        <p className="work-options-eyebrow">Workspace</p>
-        <h1 className="work-options-title">Let&apos;s get started</h1>
-        <p className="work-options-subtitle">
-          Choose the tool you want to open. The first card launches the pack generator,
-          the second opens the block creator, and the third opens the texture creator.
-          The fourth opens model storage.
-        </p>
-      </section>
-
-      <section className="work-options-grid" aria-label="Workspace options">
-        {options.map((option) => {
-          const isActive = selectedTool === option.id;
-
-          return (
-            <article
-              key={option.id}
-              className={`work-option-card${isActive ? ' work-option-card--active' : ''}`}
-              role="button"
-              tabIndex={0}
-              aria-label={option.buttonLabel}
-              onClick={() => setSelectedTool(option.id)}
-              onKeyDown={(event) => {
-                if (event.key === 'Enter' || event.key === ' ') {
-                  event.preventDefault();
-                  setSelectedTool(option.id);
-                }
-              }}
-            >
-              <div className={`work-option-card__image ${option.imageStyle}`} aria-hidden="true">
-                <img
-                  src={option.icon}
-                  alt={option.title}
-                  className="work-option-card__fill-icon"
-                />
-              </div>
-              <div className="work-option-card__body">
-                <h2 className="work-option-card__title">{option.title}</h2>
-                <p className="work-option-card__description">{option.description}</p>
-              </div>
-            </article>
-          );
-        })}
-      </section>
-    </div>
+    <>
+      <div hidden={tool !== 'block'}>
+        <BlockCreator onSwitch={() => setTool('pack')} />
+      </div>
+      <div hidden={tool !== 'pack'}>
+        <div className="bc bc_switchbar redstone">
+          <button type="button" className="bc_btn bc_switch" onClick={() => setTool('block')}>
+            <img src={icon('table')} alt="" />
+            Block Creator
+          </button>
+        </div>
+        <PackGenerator />
+      </div>
+    </>
   );
 };
 

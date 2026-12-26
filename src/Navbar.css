@@ -10,3 +10,17 @@
   .navbar { padding: 8px 16px; justify-content: center; }
   .branding { font-size: 19px; }
 }
+
+/* Hamburger menu on phones */
+.navbar .nav_toggle { display: none; }
+@media (max-width: 640px) {
+  .navbar { flex-wrap: wrap; justify-content: space-between; padding: 8px 12px; }
+  .navbar .nav_toggle { display: flex; flex-direction: column; justify-content: center; gap: 5px; width: 44px; height: 44px; padding: 0 9px; cursor: pointer; background-color: transparent; border: 2px solid #2f3032; border-radius: 6px; }
+  .navbar .nav_toggle i { display: block; height: 3px; background-color: #2f3032; transition: translate .2s, rotate .2s, opacity .2s; }
+  .nav_toggle.open i:nth-child(1) { translate: 0 8px; rotate: 45deg; }
+  .nav_toggle.open i:nth-child(2) { opacity: 0; }
+  .nav_toggle.open i:nth-child(3) { translate: 0 -8px; rotate: -45deg; }
+  .navbar .nav_links { display: none; width: 100%; }
+  .navbar .nav_links.open { display: flex; flex-direction: column; gap: 0; }
+  .navbar .nav_links a { padding: 14px 6px; font-size: 16px; border-top: 1px solid #c4c8ce; }
+}
